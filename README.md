@@ -1,17 +1,17 @@
 # Wallos MCP
 
-自前の Wallos（v5.0 以降）を、FastMCP のツールとして読み書きする。購読の一覧・追加・更新・削除と、そのときに必要なカテゴリ・通貨・支払い方法・世帯メンバーだけを扱う。
+Read and write a self-hosted Wallos instance (v5.0 or newer) through FastMCP tools. It covers listing, adding, updating, and deleting subscriptions, plus the categories, currencies, payment methods, and household members those operations need.
 
-API キーはツールの引数にしない。環境変数で渡す。
+The API key is not a tool argument. Pass it through environment variables.
 
 ```
 WALLOS_BASE_URL=https://wallos.example.com
-WALLOS_API_KEY=プロフィール画面の API Key
+WALLOS_API_KEY=the API key from the profile page
 ```
 
-## 起動
+## Running
 
-引数なしは stdio。同じプロセスを HTTP で待つには `http` を付ける。エンドポイントは `http://127.0.0.1:8000/mcp`。待受は既定でこのマシンだけ。カレントディレクトリの `.env` は、まだ設定されていない変数だけ読む。
+With no arguments the server uses stdio. Add `http` to serve the same process over HTTP. The endpoint is `http://127.0.0.1:8000/mcp`. By default it listens only on this machine. HTTP is stateless and returns JSON instead of server-sent events. A `.env` file in the current directory fills in variables that are not already set.
 
 ```
 uv run wallos-mcp
@@ -19,7 +19,7 @@ uv run wallos-mcp http
 uv run wallos-mcp http --host 127.0.0.1 --port 8000
 ```
 
-stdio で Cursor に繋ぐ場合:
+Connect from Cursor over stdio:
 
 ```json
 {
@@ -36,7 +36,7 @@ stdio で Cursor に繋ぐ場合:
 }
 ```
 
-HTTP で繋ぐ場合は、先にサーバを起動してから URL を渡す。API キーはサーバ側の環境変数に置き、クライアントには渡さない。
+To connect over HTTP, start the server first, then pass the URL. Keep the API key in the server environment, not in the client.
 
 ```json
 {
@@ -48,4 +48,4 @@ HTTP で繋ぐ場合は、先にサーバを起動してから URL を渡す。A
 }
 ```
 
-追加や更新の前に、一覧ツールが返した id を渡す。
+Before adding or updating, pass the ids returned by the list tools.

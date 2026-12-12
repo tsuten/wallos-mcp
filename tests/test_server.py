@@ -58,7 +58,14 @@ def test_main_stdio_and_http(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert calls == [
         {"transport": "stdio"},
-        {"transport": "http", "host": "127.0.0.1", "port": 8765, "path": "/mcp"},
+        {
+            "transport": "http",
+            "host": "127.0.0.1",
+            "port": 8765,
+            "path": "/mcp",
+            "json_response": True,
+            "stateless_http": True,
+        },
     ]
 
 

@@ -91,6 +91,14 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.transport == "http":
         host, port = http_bind(args)
-        mcp.run(transport="http", host=host, port=port, path=HTTP_PATH)
+        # 中間プロキシが SSE をバッファ境界で切る。JSON の一括応答にして途中切断を避ける。
+        mcp.run(
+            transport="http",
+            host=host,
+            port=port,
+            path=HTTP_PATH,
+            json_response=True,
+            stateless_http=True,
+        )
         return
     mcp.run(transport="stdio")
